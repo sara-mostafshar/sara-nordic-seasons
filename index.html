@@ -372,6 +372,7 @@ footer{background:var(--deep);color:#cfd9e3;font-size:14px}footer a{color:#fff}
 .sp-field input,.sp-field select,.sp-field textarea{box-sizing:border-box;width:100%;min-width:0;min-height:44px;background:light-dark(#fff,#20363e);color:light-dark(#18323a,#eef5f5);border:1px solid #598f8f;border-radius:.5rem;padding:.45rem .58rem;font:inherit}
 .sp-builder button{cursor:pointer;min-height:44px;font:inherit;line-height:1.2}
 .sp-summary{border-inline-start:4px solid #d5a744;padding:.55rem .75rem;margin:.75rem 0;background:#c59c1714;border-radius:.45rem;font-weight:650;overflow-wrap:anywhere}
+.sp-summary-row{display:flex;flex-wrap:wrap;gap:.25rem .45rem;align-items:baseline;margin:.2rem 0}.sp-summary-label{font-weight:750}.sp-summary-row bdi{unicode-bidi:isolate;min-width:0;overflow-wrap:anywhere}.sp-summary-caveat{margin-block-start:.45rem;font-weight:500}
 .sp-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}.sp-small{font-size:.87rem;font-weight:400}.sp-bake-status{margin:0}
 .sp-notes{scroll-margin-top:136px;margin:.8rem 0}.sp-notes summary{cursor:pointer;padding:.6rem 0;font-weight:700}
 .sp-notes .sp-field:has(textarea){margin-block:.65rem}
@@ -409,7 +410,7 @@ footer{background:var(--deep);color:#cfd9e3;font-size:14px}footer a{color:#fff}
  </form>
  <div id="sp-first-share" class="sf-export" hidden><button type="button" class="btn" id="sp-first-story-launch" style="font-weight:750;width:100%;min-height:44px;background:#127a80;color:white"></button></div>
 
- <p class="sp-summary" id="sp-summary"></p>
+ <div class="sp-summary" id="sp-summary"></div>
  <p class="sp-small" id="sp-privacy"></p>
 
  </section>
@@ -812,8 +813,15 @@ function draw(){
   $('why14').hidden=state.flour==='other';
   for(const card of cal.querySelectorAll('button[data-n]')){const i=Number(card.dataset.n)-1,p=card.querySelector('p');if(p)p.textContent=dayText(l,i,window.SaraCalendarDays[l].d[i][1]);const h=card.querySelector('h3');if(h)h.textContent=effectiveFlour(i+1).flour==='other'?u.noteTitle:window.SaraCalendarDays[l].d[i][0];}
  const count=cal.querySelectorAll('.cd.done').length;
- const status=today<1?u.notYet:today<=14?u.today+' · '+u.day+' '+num(today,l):state.flour==='other'?u.day+' '+num(today,l):u.caveat;
- txt('sp-summary',[state.name,status,num(count,l)+' / '+num(14,l)+' '+u.done,(effectiveFlour(1).flour==='other'?selectedDose(l,1):u.dayone+': '+selectedDose(l,1)+' + '+u.water)].filter(Boolean).join(' · '));
+ const summaryLabels={en:{name:'Starter',today:'Today',completed:'Days completed',of:'of',step:'Today’s step'},fi:{name:'Juuri',today:'Tänään',completed:'Tehdyt päivät',of:'/',step:'Tämän päivän tehtävä'},fa:{name:'استارتر',today:'امروز',completed:'روزهای تکمیل‌شده',of:'از',step:'کار امروز'}}[l];
+ const summary=$('sp-summary'), rows=[];
+ const row=(label,value)=>{const a=elem('div');a.className='sp-summary-row';const b=elem('span',label+':');b.className='sp-summary-label';const v=elem('bdi',value);v.dir='auto';a.append(b,v);rows.push(a);};
+ if(state.name)row(summaryLabels.name,state.name);
+ row(summaryLabels.today,today<1?u.notYet:u.day+' '+num(today,l));
+ row(summaryLabels.completed,num(count,l)+' '+summaryLabels.of+' '+num(14,l));
+ if(today>=1&&today<=14){const flour=effectiveFlour(today);const step=today===1?(flour.flour==='other'?selectedDose(l,1):selectedDose(l,1)+' + '+u.water):(flour.flour==='other'?u.noteTitle:window.SaraCalendarDays[l].d[today-1][0]);row(summaryLabels.step,step);}
+ if(today>14&&state.flour!=='other'){const p=elem('div',u.caveat);p.className='sp-summary-caveat';rows.push(p);}
+ summary.replaceChildren(...rows);
  const selected=noteDay.value||String(Math.min(14,Math.max(1,today)));
  noteDay.replaceChildren(...Array.from({length:14},(_,i)=>{const o=elem('option',u.day+' '+num(i+1,l)+' (\u2068'+new Intl.DateTimeFormat(l,{year:'numeric',month:'short',day:'numeric'}).format(shift(start,i))+'\u2069)');o.value=String(i+1);return o;}));
  noteDay.value=selected;
