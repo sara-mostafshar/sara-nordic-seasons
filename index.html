@@ -1665,95 +1665,22 @@ const HOME_COPY={en:['Start my sourdough journey','Explore recipes','Create your
 })();
 </script>
 
-<!-- ===== Optional aggregate analytics (GoatCounter). OFF until SNS_GC_CODE is set and consent is granted. ===== -->
-<style>
-#sns-privacy{max-width:980px;margin:12px auto;padding:12px 16px;border:1px solid #127a8050;border-radius:12px;background:var(--card);color:var(--ink);font-size:.89rem;line-height:1.55;box-sizing:border-box}
-#sns-privacy p{margin:0 0 .45rem}#sns-privacy .sns-privacy-actions{display:flex;flex-wrap:wrap;gap:.45rem}
-#sns-privacy button{font:inherit;border:1px solid #127a80;color:inherit;background:transparent;border-radius:8px;padding:.45rem .7rem;cursor:pointer}
-#sns-privacy button:disabled{opacity:.55;cursor:default}#sns-privacy button[hidden]{display:none}
-#sns-privacy a{color:inherit;text-decoration:underline}
-footer #sns-privacy{width:100%;margin:8px 0 0;padding:0;border:0;background:transparent;font-size:.81rem}footer #sns-privacy summary{cursor:pointer;width:fit-content;padding:.35rem 0;color:#e3edf2;text-decoration:underline;text-underline-offset:.18em}footer #sns-privacy:not([open]) .sns-privacy-content{display:none}footer #sns-privacy[open] .sns-privacy-content{margin-top:.45rem;padding:12px 16px;border:1px solid #127a8050;border-radius:12px;background:var(--card);color:var(--ink)}footer #sns-privacy summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-</style>
+<!-- ===== Visit counter (GoatCounter): totals only. No cookies, and nothing is saved in the visitor's browser for counting. ===== -->
 <script>
 (()=>{
- const SNS_GC_CODE="saranordicseasons"; /* separate bread site verified and approved */
- const active=location.protocol==='https:'&&['saranordicseasons.com','www.saranordicseasons.com'].includes(location.hostname)&&/^[a-z0-9][a-z0-9-]*$/.test(SNS_GC_CODE);
- const choiceKey='sns-analytics-choice-v1',startedKey='sns-calendar-explicit-start-v1',visitKey='sns-analytics-last-visit-v1';
- const choiceValues=['yes','no','owner'];
- let storageOK=true,choice='';
- function read(k){try{return localStorage.getItem(k);}catch(_){storageOK=false;return null;}}
- function write(k,v){try{localStorage.setItem(k,v);if(localStorage.getItem(k)!==v)throw Error('Storage unavailable');return true;}catch(_){storageOK=false;return false;}}
- const saved=read(choiceKey);if(choiceValues.includes(saved))choice=saved;
- const query=new URLSearchParams(location.search),ownerURL=query.get('owner')==='1';
- if(ownerURL){
-  choice='owner';write(choiceKey,choice);
-  query.delete('owner');try{history.replaceState(history.state,'',location.pathname+(query.size?'?'+query.toString():'')+location.hash);}catch(_){}
- }
- function privacySignal(){return navigator.globalPrivacyControl===true||[navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].some(v=>v==='1'||v==='yes'||v===true);}
- function source(){
-  let h='';try{h=new URL(document.referrer).hostname.toLowerCase();}catch(_){}
-  return h==='instagram.com'||h.endsWith('.instagram.com')||String(query.get('utm_source')||'').toLowerCase()==='instagram'?'instagram':'other';
- }
- const entrySource=source();
- let visitSent=false;
- function permitted(){return active&&storageOK&&choice==='yes'&&!privacySignal()&&read(choiceKey)==='yes'&&storageOK;}
- function send(kind){
-  if(!permitted())return false;
-  const p=new URLSearchParams();
-  if(kind==='visit'){p.set('p','/');p.set('r',entrySource);}
-  else if(kind==='starter'){p.set('p','starter-calendar-started');p.set('e','1');}
-  else return false;
-  try{fetch('https://'+SNS_GC_CODE+'.goatcounter.com/count?'+p.toString(),{method:'GET',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{});return true;}catch(_){return false;}
- }
- function countVisit(){
-  if(visitSent||!permitted())return;
-  const previous=Number(read(visitKey)),now=Date.now();
-  if(!storageOK)return;
-  // Suppress reloads/duplicate tabs for 30 minutes after the last counted visit.
-  // This timestamp is kept only in the browser, never sent to GoatCounter.
-  if(previous>0&&Number.isFinite(previous)&&now>=previous&&now-previous<30*60*1000)return;
-  if(!write(visitKey,String(now)))return;
-  if(send('visit'))visitSent=true;
- }
- function countFirstStart(){
-  try{
-   if(read(startedKey)==='1'||!storageOK)return;
-   if(!write(startedKey,'1'))return;
-   send('starter');
-  }catch(_){}
- }
- // This dedicated event is emitted only after the actual calendar form save succeeds.
- document.addEventListener('sns-calendar-explicit-saved',countFirstStart);
- const UI={
-  en:{title:'Optional anonymous statistics',copy:'With your permission, GoatCounter counts a site visit, Instagram or other source, and the first successful Save calendar action in this browser. Repeat visits within 30 minutes are counted once per browser; these are approximate visit counts, not unique people. No names, email, calendar contents, cookies, or full URLs are sent. The service receives technical connection metadata (such as IP and browser) to process a request. You can refuse or change your choice below; the site still works.',yes:'Allow counts',no:'No counts',owner:'Exclude my own visits (owner mode)',reset:'Leave owner mode',unset:'Off until you allow counts.',allowed:'Counts allowed in this browser.',declined:'Counts disabled in this browser.',excluded:'Owner mode: visits and calendar starts are excluded in this browser.',notSaved:'Browser storage is not available. Counts are off; reopen the owner link when needed.',signal:'Your browser privacy signal is active. Counts stay off.',disabled:'Statistics are not active on this site.',link:'GoatCounter privacy information'},
-  fi:{title:'Vapaaehtoiset anonyymit tilastot',copy:'GoatCounter laskee luvallasi sivustokäynnin, tulolähteen (Instagram tai muu) ja ensimmäisen onnistuneen kalenterin tallennuksen tässä selaimessa. Käynnit 30 minuutin sisällä lasketaan kerran selainta kohti; luvut ovat arvioita käynneistä, eivät yksittäisistä henkilöistä. Nimiä, sähköpostia, kalenterin sisältöä, evästeitä tai kokonaisia URL-osoitteita ei lähetetä. Palvelu saa pyynnön käsittelyyn teknisiä yhteystietoja (kuten IP-osoitteen ja selaimen tiedot). Voit kieltäytyä tai muuttaa valintaasi alla; sivusto toimii silti.',yes:'Salli tilastot',no:'Ei tilastoja',owner:'Sulje omat käynnit pois (omistajatila)',reset:'Poistu omistajatilasta',unset:'Tilastot pois käytöstä, kunnes annat luvan.',allowed:'Tilastot sallittu tässä selaimessa.',declined:'Tilastot poissa käytöstä tässä selaimessa.',excluded:'Omistajatila: tämän selaimen käyntejä ja kalenterin aloituksia ei lasketa.',notSaved:'Selaimen tallennustila ei ole käytettävissä. Tilastot ovat pois päältä; avaa omistajalinkki tarvittaessa uudelleen.',signal:'Selaimen tietosuojasignaali on käytössä. Tilastoja ei kerätä.',disabled:'Tilastot eivät ole käytössä tällä sivustolla.',link:'GoatCounterin tietosuojatiedot'},
-  fa:{title:'آمار ناشناس و اختیاری',copy:'با اجازهٔ شما، GoatCounter بازدید سایت، منبع ورود (اینستاگرام یا سایر) و اولین ذخیرهٔ موفق تقویم را در همین مرورگر می‌شمارد. بازدیدهای تکراری طی ۳۰ دقیقه برای هر مرورگر یک‌بار شمرده می‌شوند؛ این اعداد شمارش تقریبی بازدید هستند، نه تعداد افراد یکتا. نام، ایمیل، محتویات تقویم، کوکی یا نشانی کامل صفحات ارسال نمی‌شود. سرویس برای پردازش درخواست اطلاعات فنی اتصال (مانند IP و مرورگر) را دریافت می‌کند. می‌توانید رد کنید یا انتخابتان را در همین بخش تغییر دهید؛ سایت همچنان کار می‌کند.',yes:'اجازهٔ شمارش',no:'بدون شمارش',owner:'بازدیدهای خودم را حذف کن (حالت مالک)',reset:'خروج از حالت مالک',unset:'تا زمانی که اجازه ندهید، شمارش خاموش است.',allowed:'شمارش در این مرورگر مجاز است.',declined:'شمارش در این مرورگر غیرفعال است.',excluded:'حالت مالک: بازدیدها و شروع تقویم در این مرورگر شمرده نمی‌شوند.',notSaved:'حافظهٔ مرورگر در دسترس نیست؛ شمارش خاموش است. در صورت نیاز دوباره لینک مالک را باز کنید.',signal:'علامت حریم خصوصی مرورگر فعال است؛ شمارش خاموش می‌ماند.',disabled:'آمار در این سایت فعال نیست.',link:'سیاست حریم خصوصی GoatCounter'}
- };
- const pane=document.createElement('details');pane.id='sns-privacy';pane.setAttribute('aria-labelledby','sns-privacy-title');
- const title=document.createElement('summary'),strong=document.createElement('span');strong.id='sns-privacy-title';title.append(strong);const content=document.createElement('div');content.className='sns-privacy-content';
- const copy=document.createElement('p'),status=document.createElement('p');status.setAttribute('role','status');
- const info=document.createElement('p'),link=document.createElement('a');link.href='https://www.goatcounter.com/help/privacy';link.target='_blank';link.rel='noopener noreferrer';info.append(link);
- const actions=document.createElement('div');actions.className='sns-privacy-actions';
- const buttons={};for(const k of ['yes','no','owner','reset']){const b=document.createElement('button');b.type='button';b.id='sns-privacy-'+k;buttons[k]=b;actions.append(b);}
- content.append(copy,status,actions,info);pane.append(title,content);
- const footer=document.querySelector('footer .wrap')||document.querySelector('footer');
- if(footer)footer.append(pane);else document.body.append(pane);
- function refresh(){
-  const u=UI[document.documentElement.lang]||UI.en;strong.textContent=u.title;copy.textContent=u.copy;link.textContent=u.link;
-  for(const k of Object.keys(buttons))buttons[k].textContent=u[k];
-  status.textContent=!storageOK?u.notSaved:choice==='owner'?u.excluded:privacySignal()?u.signal:!active?u.disabled:choice==='yes'?u.allowed:choice==='no'?u.declined:u.unset;
-  buttons.yes.hidden=choice==='owner'||choice==='yes';buttons.yes.disabled=!active||!storageOK||privacySignal();
-  buttons.no.hidden=choice==='owner'||choice==='no';buttons.no.disabled=!storageOK;
-  buttons.owner.hidden=choice==='owner';buttons.reset.hidden=choice!=='owner';buttons.reset.disabled=!storageOK;
- }
- function choose(v){choice=v;write(choiceKey,v);refresh();if(v==='yes')countVisit();}
- buttons.yes.addEventListener('click',()=>choose('yes'));
- buttons.no.addEventListener('click',()=>choose('no'));
- buttons.owner.addEventListener('click',()=>choose('owner'));
- buttons.reset.addEventListener('click',()=>choose('no'));
- addEventListener('storage',e=>{if(e.key===choiceKey){const v=read(choiceKey);choice=choiceValues.includes(v)?v:'';refresh();}});
- new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- refresh();countVisit();
+ const code='saranordicseasons',live=location.protocol==='https:'&&['saranordicseasons.com','www.saranordicseasons.com'].includes(location.hostname);
+ const read=k=>{try{return localStorage.getItem(k)}catch(_){return null}},choiceKey='sns-analytics-choice-v1';
+ // Sara's own devices: open the site once with ?owner=1 to leave them out, ?owner=0 to count them again.
+ const q=new URLSearchParams(location.search),o=q.get('owner');
+ if(o==='1'||o==='0'){try{o==='1'?localStorage.setItem(choiceKey,'owner'):localStorage.removeItem(choiceKey)}catch(_){}q.delete('owner');try{history.replaceState(history.state,'',location.pathname+(q.size?'?'+q:'')+location.hash)}catch(_){}}
+ const quiet=o==='1'||['owner','no'].includes(read(choiceKey))||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+ let host='';try{host=new URL(document.referrer).hostname.toLowerCase()}catch(_){}
+ const from=host==='instagram.com'||host.endsWith('.instagram.com')||(q.get('utm_source')||'').toLowerCase()==='instagram'?'instagram':'other';
+ const send=o=>{if(!live||quiet)return;try{fetch('https://'+code+'.goatcounter.com/count?'+new URLSearchParams(o),{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{})}catch(_){}};
+ // Starter calendar: counted when a new calendar is saved, not when an existing one is saved again.
+ let hadCalendar=!!read('sns-personal-starter-v1');
+ document.addEventListener('sns-calendar-explicit-saved',()=>{if(!hadCalendar){hadCalendar=true;send({p:'starter-calendar-started',e:'1'})}});
+ send({p:'/',r:from});
 })();
 </script>
 <script>(()=>{const order=["#story","#gallery","#recipes","#starter","#basics","#notes","#contact"];const go=()=>{const n=document.querySelector(".top .nav");if(!n)return;order.forEach(h=>{const a=n.querySelector(`a[href="${h}"]`);if(a)n.appendChild(a)})};go();setTimeout(go,300)})();</script>
