@@ -1695,6 +1695,10 @@ const HOME_COPY={en:['Start my sourdough journey','Explore recipes','Create your
  let hadCalendar=!!read('sns-personal-starter-v1');
  document.addEventListener('sns-calendar-explicit-saved',()=>{if(!hadCalendar){hadCalendar=true;send({p:'starter-calendar-started',e:'1'})}});
  send({p:'/',r:from});
+ // Starter calendar page: counted at most once per site opening, when the page is really on screen.
+ let calendarSeen=false;
+ const seeCalendar=()=>{const s=document.getElementById('starter');if(calendarSeen||!s||s.classList.contains('pg-hide'))return;calendarSeen=true;send({p:'starter-calendar-opened',e:'1'})};
+ addEventListener('hashchange',seeCalendar);seeCalendar();
 })();
 </script>
 <script>(()=>{const order=["#story","#gallery","#recipes","#starter","#basics","#notes","#contact"];const go=()=>{const n=document.querySelector(".top .nav");if(!n)return;order.forEach(h=>{const a=n.querySelector(`a[href="${h}"]`);if(a)n.appendChild(a)})};go();setTimeout(go,300)})();</script>
