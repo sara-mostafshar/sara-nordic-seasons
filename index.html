@@ -57,17 +57,121 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .arch img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.arch{width:min(100%,340px)}}
 </style>
-<style>.home-journey-actions{margin-top:14px}.home-journey-actions .btn.fill{box-shadow:0 3px 0 #d39a1c80;justify-content:center;text-align:center}.hero p.hero-intro{font-size:1rem;margin:.75rem 0 0}.hero p.hero-brand-descriptor{font-size:.85rem;font-weight:700;color:light-dark(#0d5f60,#91dbd6);margin:0 0 .45rem;line-height:1.45;max-width:none}.hero-brand-descriptor bdi{unicode-bidi:isolate}.hero-why-f .ig-btn{background:transparent;color:light-dark(#0d5f60,#91dbd6);border:1px solid currentColor}.hero-why-t{font-size:20px;margin:22px 0 8px}.hero-why{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 18px}.hero-why li{position:relative;padding-inline-start:26px;font-size:16px;line-height:1.45}.hero-why li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:light-dark(#127a80,#6fd0cf);font-weight:800}.hero-why a{color:inherit;text-decoration:underline;text-decoration-color:light-dark(#c9a96e,#8a7550);text-underline-offset:.22em}.hero-why-f{margin:16px 0 0}.ig-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:650;text-decoration:none;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.ig-btn:hover{filter:brightness(1.05)}.hero p.hero-joke{display:inline-block;margin:0 0 14px;padding:8px 16px;border-radius:999px;font-size:16px;font-style:italic;font-weight:600;color:light-dark(#7a4a12,#f3c77a);background:light-dark(#fbecd2,#3a2a14);max-width:none}html[lang=fa] .hero p.hero-joke{font-style:normal}@media(max-width:760px){.hero p.hero-joke{font-size:15px;border-radius:18px}}.beginner-preview{margin:.75rem 0 0}.beginner-preview a{text-decoration:underline;text-underline-offset:.2em;color:inherit;font-weight:650}</style><section class="hero band star"><div class="wrap hgrid">
-  <div>
+<style>.home-journey-actions{margin-top:14px}.home-journey-actions .btn.fill{box-shadow:0 3px 0 #d39a1c80;justify-content:center;text-align:center}.hero p.hero-intro{font-size:1rem;margin:.75rem 0 0}.hero p.hero-brand-descriptor{font-size:.85rem;font-weight:700;color:light-dark(#0d5f60,#91dbd6);margin:0 0 .45rem;line-height:1.45;max-width:none}.hero-brand-descriptor bdi{unicode-bidi:isolate}.hero-why-f .ig-btn{background:transparent;color:light-dark(#0d5f60,#91dbd6);border:1px solid currentColor}.hero-why-t{font-size:20px;margin:22px 0 8px}.hero-why{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 18px}.hero-why li{position:relative;padding-inline-start:26px;font-size:16px;line-height:1.45}.hero-why li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:light-dark(#127a80,#6fd0cf);font-weight:800}.hero-why a{color:inherit;text-decoration:underline;text-decoration-color:light-dark(#c9a96e,#8a7550);text-underline-offset:.22em}.hero-why-f{margin:16px 0 0}.ig-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:650;text-decoration:none;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.ig-btn:hover{filter:brightness(1.05)}.hero p.hero-joke{display:inline-block;margin:0 0 14px;padding:8px 16px;border-radius:999px;font-size:16px;font-style:italic;font-weight:600;color:light-dark(#7a4a12,#f3c77a);background:light-dark(#fbecd2,#3a2a14);max-width:none}html[lang=fa] .hero p.hero-joke{font-style:normal}@media(max-width:760px){.hero p.hero-joke{font-size:15px;border-radius:18px}}.beginner-preview{margin:.75rem 0 0}.beginner-preview a{text-decoration:underline;text-underline-offset:.2em;color:inherit;font-weight:650}</style><style>
+/* Home: scroll story "from jar to loaf". The arch stays still while Sara's own clips (img/scroll/*.webp frames) move with the reader's finger.
+   Text of the four steps = SS_COPY below. No library, no video element. Reduced motion / data saver: one still photo per step. */
+.hero.ss{padding-bottom:0}
+.ss-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(24px,5vw,72px)}
+.ss-text{grid-area:1/1;min-height:calc(100svh - var(--hh,90px) - 90px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.ss-text .hero-why-f{margin-top:18px}
+.ss-stage{grid-area:1/2/3/3;position:sticky;top:calc(var(--hh,90px) + 24px);align-self:start;height:calc(100svh - var(--hh,90px) - 48px);display:grid;place-items:center}
+.ss-stage .arch{width:min(100%,430px,calc((100svh - var(--hh,90px) - 80px)*.8))}
+.ss-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ss-steps{grid-area:2/1;list-style:none;margin:0;padding:0}
+.ss-step{min-height:95svh;display:flex;align-items:center}
+.ss-card{max-width:30em}
+.ss-n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--saf);color:#2b1a12;font-weight:700;margin-bottom:12px}
+.ss-card h2{font-size:clamp(28px,3.6vw,44px)}
+.hero .ss-card p{margin:.6rem 0 0;font-size:18px}
+.ss-card .btn{margin-top:16px}
+@media(max-width:760px){
+ .ss-grid{display:block}
+ .ss-text{min-height:0;padding-bottom:22px}
+ .hero.ss h1{font-size:clamp(34px,9.6vw,44px)}
+ .ss-stage{height:auto;top:calc(var(--hh,106px) + 12px)}
+ .ss-stage .arch{width:min(84vw,340px,calc((100svh - var(--hh,106px) - 215px)*.8))}
+ .ss-steps{position:relative;z-index:1;margin-top:-10px}
+ .ss-step{min-height:88svh;display:block}
+ .ss-step:first-child{padding-top:26px}
+ .ss-card{position:sticky;top:calc(var(--hh,106px) + 12px + min(105vw,425px,100svh - var(--hh,106px) - 215px) + 22px);max-width:none;text-align:center;padding:0 6px 14px;opacity:var(--o,1)}
+ .ss-n{display:none}
+ .ss-card h2{font-size:27px}.hero .ss-card p{font-size:16px;margin:.35rem auto 0}
+ .ss-card .btn{margin-top:10px}
+}
+/* Home cards */
+.hc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hc{position:relative;display:block;aspect-ratio:1/1;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:var(--deep);isolation:isolate}
+.hc.wide{grid-column:span 2;aspect-ratio:auto}
+.hc.wide img{object-position:50% 72%}
+.hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#101a25e6 0,#101a2599 34%,#101a2500 68%)}
+.hc-t{position:absolute;z-index:1;inset:auto 0 0 0;padding:16px;font-size:17px;line-height:1.3}
+.hc-t b{display:block;font-weight:700}.hc-t small{display:block;font-size:15px;margin-top:4px}
+.hc.wide .hc-t b{font:600 clamp(22px,2.4vw,30px)/1.15 Lora,Georgia,serif}[dir=rtl] .hc.wide .hc-t b{font:800 clamp(20px,2.2vw,28px)/1.4 Vazirmatn,sans-serif}
+@media(hover:hover){.hc:hover img{transform:scale(1.05)}}
+.hc:active img{transform:scale(1.03)}
+.hc-more{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.hc-more a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;background:var(--card)}
+@media(max-width:760px){.hc-grid{grid-template-columns:1fr 1fr;gap:12px}.hc{border-radius:18px}.hc.wide{aspect-ratio:16/11}.hc-t{padding:12px;font-size:16px}}
+/* photos and cards rise gently into view, once */
+.rv{opacity:0;transform:translateY(22px)}.rv.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+@media print{.rv{opacity:1;transform:none}}
+</style>
+<section class="hero band star ss"><div class="wrap"><div class="ss-grid">
+  <div class="ss-text">
     <p class="hero-brand-descriptor"><bdi dir="ltr">Sara Nordic Seasons</bdi><span aria-hidden="true"> | </span><span id="hero-brand-topic"></span></p>
     <h1 data-i="hTitle">A sourdough journal from a Nordic kitchen</h1>
     <p id="home-journey-value" class="hero-intro"></p><div class="acts home-journey-actions"><a class="btn fill" id="home-start-journey" href="#sj-calendar-section"></a><a class="btn" id="home-explore-recipes" href="#recipes"></a></div>
-    
-    <h2 class="hero-why-t" data-i="wbT">What you’ll find here</h2><ul class="hero-why"><li><a href="#starter" data-i="wb1">How to make your own starter</a></li><li><a href="#starter" data-i="wb2">Day-by-day starter calendar</a></li><li><a href="#recipes" data-i="wb3">4 recipes with step-by-step photos and EN/FA audio</a></li><li><a href="#recipes" data-i="wb4">Adjustable recipe scale</a></li><li><a href="#recipes" data-i="wb5">Bake time planner</a></li><li><a href="#bake-check" data-i="wb6">“Is my dough ready?” visual guide</a></li><li><a href="#basics" data-i="wb7">Sourdough in a minute: short lessons</a></li><li><a href="#sr-flours" data-i="wb8">Flour guide</a></li><li><a href="#contact" data-i="wb9">English, Finnish, Farsi</a></li></ul><p class="hero-why-f"><a class="ig-btn" href="https://www.instagram.com/sara.nordic.seasons/" target="_blank" rel="noopener"><svg class="ig-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span data-i="wbF">Follow on Instagram</span></a></p>
-    
   </div>
-  <figure class="arch"><img src="img/a/497b2c37a4.jpg" alt="Golden sourdough loaf with a row of leaf cuts"></figure>
+  <div class="ss-stage"><figure class="arch"><img src="img/scroll/hero.webp" width="800" height="1000" alt="Golden sourdough loaf with a row of leaf cuts"><canvas id="ss-canvas" width="600" height="750" aria-hidden="true"></canvas></figure></div>
+  <ol class="ss-steps" id="ss-steps"><li class="ss-step"><div class="ss-card"><span class="ss-n" aria-hidden="true"></span><h2></h2><p></p></div></li><li class="ss-step"><div class="ss-card"><span class="ss-n" aria-hidden="true"></span><h2></h2><p></p></div></li><li class="ss-step"><div class="ss-card"><span class="ss-n" aria-hidden="true"></span><h2></h2><p></p></div></li><li class="ss-step"><div class="ss-card"><span class="ss-n" aria-hidden="true"></span><h2></h2><p></p><a class="btn fill" href="#sj-calendar-section" id="ss-go"></a></div></li></ol>
+</div></div></section>
+<section class="band home-find"><div class="wrap">
+  <div class="sh"><h2 data-i="wbT">What you’ll find here</h2></div>
+  <div class="hc-grid"><a class="hc wide" href="#starter"><img src="basics/omid-doubled.jpg" alt="" loading="lazy" decoding="async"><span class="hc-t"><b data-i="wb2"></b><small data-i="wb1"></small></span></a><a class="hc " href="#recipes"><img src="img/a/6a8dd7b1f4.jpg" alt="" loading="lazy" decoding="async"><span class="hc-t"><b data-i="nRecipes"></b></span></a><a class="hc " href="#gallery"><img src="img/fourloaves.jpg" alt="" loading="lazy" decoding="async"><span class="hc-t"><b data-i="nGal"></b></span></a><a class="hc " href="#bake-check"><img src="img/scroll/b05.webp" alt="" loading="lazy" decoding="async"><span class="hc-t"><b data-i="hCheck"></b></span></a><a class="hc " href="#basics"><img src="img/starter-stretch.jpg" alt="" loading="lazy" decoding="async"><span class="hc-t"><b data-i="wb7"></b></span></a><a class="hc " href="#sr-flours"><img src="img/a/5d1629aad8.jpg" alt="" loading="lazy" decoding="async"><span class="hc-t"><b data-i="wb8"></b></span></a><a class="hc " href="#story"><img src="basics/story-avatar.jpg" alt="" loading="lazy" decoding="async"><span class="hc-t"><b data-i="nStory"></b></span></a></div>
+  <ul class="hc-more"><li><a href="#recipes" data-i="wb4"></a></li><li><a href="#recipes" data-i="wb5"></a></li></ul>
+  <p class="hero-why-f"><a class="ig-btn" href="https://www.instagram.com/sara.nordic.seasons/" target="_blank" rel="noopener"><svg class="ig-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span data-i="wbF">Follow on Instagram</span></a></p>
 </div></section>
+<script>
+(()=>{
+const SS_COPY={
+en:[["It starts in a jar","Flour, water and patience. This is Omid, my starter."],["Then the dough comes alive","Stretch, fold, let it rest. Just hands and time."],["One day, it’s a loaf","Keep scrolling and it turns for you."],["Now look inside","All that waiting was for this."],"Start my sourdough journey"],
+fi:[["Kaikki alkaa purkista","Jauhoja, vettä ja kärsivällisyyttä. Tämä on juureni Omid."],["Sitten taikina herää eloon","Venytä, taita, anna levätä. Vain kädet ja aikaa."],["Eräänä päivänä se on leipä","Jatka vierittämistä, niin leipä pyörii."],["Kurkista nyt sisään","Tätä varten kannatti odottaa."],"Aloita hapanjuurimatkani"],
+fa:[["همه‌چیز از یک شیشه شروع می‌شود","آرد، آب و صبر. این امید است، استارتر من."],["بعد خمیر جان می‌گیرد","بکش، تا کن، بگذار استراحت کند. فقط دست و زمان."],["و یک روز، نان می‌شود","صفحه را بکش تا نان برایت بچرخد."],["حالا داخلش را ببین","همهٔ آن صبر برای همین بود."],"مسیر خمیرترش من را شروع کن"]};
+const root=document.documentElement,steps=[...document.querySelectorAll('.ss-step')];
+const copy=()=>{const L=SS_COPY[root.lang]||SS_COPY.en;steps.forEach((s,i)=>{s.querySelector('h2').textContent=L[i][0];s.querySelector('p').textContent=L[i][1];s.querySelector('.ss-n').textContent=(root.lang==='fa'?'۱۲۳۴':'1234')[i]});document.getElementById('ss-go').textContent=L[4]};
+new MutationObserver(copy).observe(root,{attributes:true,attributeFilter:['lang']});copy();
+document.getElementById('ss-go').addEventListener('click',()=>{document.getElementById('sj-calendar-section').open=true});
+const top=document.querySelector('.top'),hh=()=>root.style.setProperty('--hh',top.offsetHeight+'px');hh();if(window.ResizeObserver)new ResizeObserver(hh).observe(top);
+
+const arch=document.querySelector('.ss-stage .arch'),cards=[...document.querySelectorAll('.ss-card')];
+const cv=document.getElementById('ss-canvas'),cx=cv.getContext('2d'),sec=document.querySelector('.hero.ss');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+const N=(c,n)=>Array.from({length:n},(_,i)=>`img/scroll/${c}${String(i+1).padStart(2,'0')}.webp`);
+const scenes=calm?[N('a',18).slice(9,10),N('b',18).slice(4,5),N('c',24).slice(0,1),N('d',1)]:[N('a',18),N('b',18),N('c',24),N('d',1)];
+const cache={};
+const load=u=>cache[u]||(cache[u]=(()=>{const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;kick()};im.src=u;return im})());
+let wanted=-1;const loadScene=i=>{if(i>wanted){for(let k=wanted+1;k<=i&&k<4;k++)scenes[k].forEach(load);wanted=i}};
+const near=(sc,k)=>{for(let d=0;d<sc.length;d++){for(const j of [k-d,k+d]){const im=sc[j]&&cache[sc[j]];if(im&&im.ok)return im}}return null};
+const paint=(im,al,z)=>{if(!im)return;const W=cv.width,H=cv.height,w=W*z,h=H*z;cx.globalAlpha=al;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);cx.globalAlpha=1};
+let raf=0,cur=null;const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+/* position along the story: 0-1 = jar, 1-2 = dough, 2-3 = loaf turning, 3-4 = inside; below 0 = opening photo */
+const where=()=>{const line=innerHeight*.62;let v=-1;steps.forEach((s,i)=>{const r=s.getBoundingClientRect();const p=(line-r.top)/r.height;if(p>=0)v=i+Math.min(p,.9999);});
+ const ab=arch.getBoundingClientRect().bottom;cards.forEach(c=>{const d=c.getBoundingClientRect().top-ab;c.style.setProperty('--o',Math.max(0,Math.min(1,(d+22)/34)).toFixed(2))});return v};
+function frame(){
+ raf=0;if(sec.classList.contains('pg-hide'))return;
+ const goal=where();
+ if(goal>-1||scrollY>10)loadScene(Math.max(0,Math.floor(goal))+1);
+ if(cur===null||calm||Math.abs(goal-cur)>1.5)cur=goal;else cur+=(goal-cur)*.28;
+ if(Math.abs(goal-cur)<.002)cur=goal;else kick();
+ cx.clearRect(0,0,cv.width,cv.height);
+ if(cur<0)return;
+ const i=Math.min(3,Math.floor(cur)),p=cur-i,sc=scenes[i];
+ const im=near(sc,Math.min(sc.length-1,Math.floor(p*sc.length))),fade=calm?1:Math.min(1,p/.14);
+ if(fade<1&&i>0)paint(near(scenes[i-1],scenes[i-1].length-1),1,1);
+ paint(im,fade,i===3&&!calm?1+.18*Math.min(1,p*1.6):1);
+}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);addEventListener('hashchange',()=>setTimeout(kick,60));
+addEventListener('load',()=>{if(!sec.classList.contains('pg-hide'))setTimeout(()=>loadScene(0),600)});kick();
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.IntersectionObserver){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('rv','in'),900)}}),{rootMargin:'0px 0px -6% 0px'});
+ const seen=new WeakSet(),mark=()=>document.querySelectorAll('.hc,.gal .ph,.sr-card').forEach(el=>{if(seen.has(el))return;seen.add(el);el.classList.add('rv');io.observe(el)});
+ mark();addEventListener('load',mark);const g=document.getElementById('gal');
+ addEventListener('DOMContentLoaded',()=>{mark();['gal','sr-content'].forEach(id=>{const n=document.getElementById(id);if(n)new MutationObserver(mark).observe(n,{childList:true,subtree:true})})});
+}
+})();
+</script>
 
 <style>
 .sh{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
